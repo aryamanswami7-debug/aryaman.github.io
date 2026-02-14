@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jan-E-Man Wrapped 💚</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+    html, body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#000;
+}
+
+/* Wrap everything inside vertical container */
+.app {
+  position:relative;
+  width:100%;
+  max-width:430px;      /* iPhone width */
+  height:100vh;
+  max-height:100vh;
+  overflow:hidden;
+}
+
+/* ===== VALENTINE PALETTE ===== */
+:root{
+  --bg-dark:#12060a;
+  --bg-mid:#1a0b12;
+  --rose:#ff4d6d;
+  --deep-rose:#d81b1b;
+  --blush:#ffb3c6;
+  --gold:#ffd6a5;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg-dark);
+  overflow:hidden;
+  -webkit-overflow-scrolling:touch;
+  color:#fff;
+  font-family:Inter,system-ui;
+}
+
+/* ===== SLIDES ===== */
+.slide{
+  position:fixed;
+  inset:0;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .6s ease;
+}
+.slide.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* ===== BACKGROUND ===== */
+.animation-layer{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    120deg,
+    var(--rose),
+    var(--bg-dark),
+    var(--deep-rose),
+    var(--bg-mid)
+  );
+  background-size:400% 400%;
+  animation:bgMove 10s ease-in-out infinite;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(10,0,6,.72);
+}
+
+/* ===== PHOTOBOOTH ===== */
+.photobooth{
+  position:absolute;
+  overflow:hidden;
+  z-index:2;
+}
+
+/* TOP HORIZONTAL */
+.photobooth.horizontal{
+  top:12%;
+  left:0;
+  width:100%;
+  height:200px;
+}
+.track-x{
+  display:flex;
+  width:max-content;
+  animation:scrollX 32s infinite;
+}
+
+/* RIGHT VERTICAL */
+.photobooth.vertical{
+  right:4%;
+  top:8%;
+  width:180px;
+  height:84%;
+}
+.track-y{
+  display:flex;
+  flex-direction:column;
+  height:max-content;
+  animation:scrollY 36s infinite;
+}
+
+/* SCROLL */
+@keyframes scrollX{
+  0%{transform:translateX(0)}
+  20%{transform:translateX(-50%)}
+  60%{transform:translateX(-70%)}
+  100%{transform:translateX(-50%)}
+}
+@keyframes scrollY{
+  0%{transform:translateY(0)}
+  20%{transform:translateY(-50%)}
+  60%{transform:translateY(-70%)}
+  100%{transform:translateY(-50%)}
+}
+
+/* PHOTO */
+.photo{
+  width:140px;
+  height:180px;
+  background:#fff;
+  padding:6px;
+  margin:10px;
+  border-radius:8px;
+  box-shadow:
+    0 10px 30px rgba(216,27,96,.25),
+    0 0 0 1px rgba(255,179,198,.15);
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:5px;
+}
+
+/* FAIRY LIGHTS (ROSE GOLD) */
+.bulb{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--gold),var(--rose));
+  box-shadow:
+    0 0 8px rgba(255,214,165,.9),
+    0 0 16px rgba(255,77,109,.5);
+  animation:twinkle 3s infinite ease-in-out;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.4}
+  50%{opacity:1}
+}
+
+/* ===== CONTENT ===== */
+.content{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* YEAR */
+.year{
+  display:flex;
+  gap:4px;
+  font-size:7rem;
+  font-weight:800;
+  color:#fff;
+  text-shadow:0 6px 24px rgba(255,77,109,.35);
+}
+.digit{
+  transform:translateY(110%);
+  animation:digitIn .9s cubic-bezier(.2,1.4,.4,1) forwards;
+}
+@keyframes digitIn{
+  70%{transform:translateY(-8%)}
+  100%{transform:translateY(0)}
+}
+
+/* TITLES */
+.title-script{
+  font-size:clamp(2.2rem,7vw,3.2rem);
+}
+.subtitle{
+  font-size:clamp(1.1rem,4vw,1.6rem);
+}
+.year{
+  font-size:clamp(3.5rem,14vw,5rem);
+}
+
+.subtitle{
+  font-size:2rem;
+  color:#fff;
+  opacity:0;
+  animation:textIn .8s ease forwards;
+  animation-delay:2.2s;
+}
+.tagline{
+  font-size:1.2rem;
+  color:var(--blush);
+  opacity:0;
+  animation:textIn .8s ease forwards;
+  animation-delay:2.5s;
+}
+@keyframes textIn{to{opacity:1}}
+
+/* ===== RED STRING (VALENTINE RED) ===== */
+#string{
+  position:absolute;
+  left:0;
+  width:100%;
+  height:40%;
+  bottom:6%;
+  z-index:5;
+  pointer-events:none;
+}
+#string path{
+  fill:none;
+  stroke:var(--deep-rose);
+  stroke-width:4;
+  stroke-linecap:round;
+  filter:drop-shadow(0 0 8px rgba(216,27,96,.7));
+  stroke-dasharray:2400;
+  stroke-dashoffset:2400;
+  animation:drawString 3.8s ease-in-out forwards;
+  animation-delay:3.8s;
+}
+@keyframes drawString{
+  to{stroke-dashoffset:0}
+}
+/* FAIRY WIRE FOR PHOTOBOOTH STRIP */
+.fairy-wire{
+  position:absolute;
+  top:-18px;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  pointer-events:none;
+}
+
+.fairy-wire::before{
+  content:"";
+  position:absolute;
+  top:6px;
+  left:0;
+  width:100%;
+  height:2px;
+  background:rgba(255,214,165,.4);
+}
+
+.fairy-wire .bulb{
+  animation-delay:calc(var(--i,1) * .4s);
+}
+.string-transition{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:5;
+}
+
+.string-transition path{
+  fill:none;
+  stroke:var(--deep-rose);
+  stroke-width:4;
+  stroke-dasharray:2000;
+  stroke-dashoffset:2000;
+  animation:drawLoop 2.8s ease forwards;
+}
+
+@keyframes drawLoop{
+  to{stroke-dashoffset:0}
+}
+
+.soft-in{
+  opacity:0;
+  transform:scale(.95);
+  animation:fadeScale 1.2s ease forwards;
+  animation-delay:1.2s;
+}
+.string-transition path{
+  animation:drawLine 1.8s ease forwards;
+}
+
+@keyframes drawLine{
+  to{stroke-dashoffset:0}
+}
+/* ===== PUSH TRANSITIONS ===== */
+
+/* base position */
+.slide{
+  transform:translateX(0);
+}
+
+/* horizontal push */
+.push-left{
+  transform:translateX(-100%);
+}
+.push-in{
+  transform:translateX(100%);
+}
+.slide.active.push-in{
+  transform:translateX(0);
+}
+
+/* vertical push from top */
+.push-down{
+  transform:translateY(-100%);
+}
+.push-down.active{
+  transform:translateY(0);
+}
+
+/* smooth motion */
+.slide{
+  transition:
+    opacity .6s ease,
+    transform .9s cubic-bezier(.22,.61,.36,1);
+}
+
+/* ===== TIMELINE SCROLL ===== */
+.slide.active .timeline{
+  animation:scrollTimeline 16s ease forwards;
+}
+
+
+.month h3{
+  margin-bottom:14px;
+  font-size:1.6rem;
+  color:var(--blush);
+}
+
+.month img,
+.ending img{
+  width:260px;
+  border-radius:16px;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+
+.ending{
+  text-align:center;
+}
+
+.ending h2{
+  font-family:"Great Vibes",cursive;
+  font-size:3rem;
+  margin-bottom:18px;
+}
+
+@keyframes scrollTimeline{
+  from { transform: translate(-50%,0%); }
+  to   { transform: translate(-50%,-120%); }
+}
+
+
+
+/* ===== FULL SCREEN COLLAGE (SEQUENTIAL FILL) ===== */
+.collage{
+  position:absolute;
+  inset:0;
+  z-index:3;
+}
+
+.collage img{
+  position:absolute;
+  width:50vw;
+  height:50vh;
+  object-fit:cover;
+  opacity:0;
+  transform:scale(1.1);
+  animation:fillIn 1.2s ease forwards;
+}
+
+/* animation */
+@keyframes fillIn{
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+.stat.show{
+  opacity:1;
+}
+.collage-full{
+  position:absolute;
+  inset:0;
+  z-index:3;
+}
+
+.collage-full img{
+  position:absolute;
+  width:50vw;
+  height:50vh;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity .8s ease, transform .8s ease;
+}
+
+.collage-full img.active{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* quadrant positions */
+.collage-full img:nth-child(1){top:0;left:0}
+.collage-full img:nth-child(2){top:0;left:50vw}
+.collage-full img:nth-child(3){top:50vh;left:0}
+.collage-full img:nth-child(4){top:50vh;left:50vw}
+
+.stat{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.4rem;
+  opacity:0;
+  z-index:5;
+  transition:opacity .8s ease;
+}
+.stat.show{opacity:1}
+.fixed-text{
+  position:fixed;
+  left:8%;
+  top:50%;
+  transform:translateY(-50%);
+  width:34%;
+  font-size:1.3rem;
+}
+
+.month-scroll{
+  position:absolute;
+  right:8%;
+  top:100%;
+  display:flex;
+  flex-direction:column;
+  gap:120px;
+  animation:scrollMonths 16s ease forwards;
+}
+
+@keyframes scrollMonths{
+  to{transform:translateY(-120%)}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .fixed-text{
+    position:static;
+    width:90%;
+    margin:40px auto;
+  }
+  .month-scroll{
+    right:auto;
+    left:50%;
+    transform:translateX(-50%);
+  }
+}
+
+
+
+.scroll{
+  width:80%;
+  max-width:340px;
+  height:0;
+  background:#fff;
+  color:#000;
+  animation:unroll 1.4s forwards;
+}
+
+@keyframes unroll{
+  to{height:320px}
+}
+.collage-full{
+  position:absolute;
+  inset:0;
+  z-index:3;
+}
+
+.collage-full img{
+  position:absolute;
+  width:50vw;
+  height:50vh;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity .9s ease;
+}
+
+/* Quadrants */
+.collage-full img:nth-child(1){top:0;left:0}
+.collage-full img:nth-child(2){top:0;left:50vw}
+.collage-full img:nth-child(3){top:50vh;left:0}
+.collage-full img:nth-child(4){top:50vh;left:50vw}
+
+.collage-full img.active{
+  opacity:1;
+}
+
+/* Text ABOVE collage */
+.stat{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.4rem;
+  z-index:6;
+  opacity:0;
+  transition:opacity .8s ease;
+}
+.stat.show{opacity:1}
+
+.timeline{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  top:100%;
+  width:90%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:90px;
+}
+
+
+.slide.active .timeline{
+  animation:scrollTimeline 16s ease forwards;
+}
+/* ===== ANCIENT BOOK ===== */
+.book{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(1.15);
+  width:320px;
+  height:420px;
+  perspective:1600px;
+}
+
+.page{
+  position:absolute;
+  inset:0;
+  background:#f5e6c8;
+  color:#3b1e1e;
+  padding:28px;
+  font-family:"Great Vibes",cursive;
+  font-size:1.2rem;
+  border-radius:6px;
+  box-shadow:
+    inset 0 0 30px rgba(0,0,0,.25),
+    0 30px 80px rgba(0,0,0,.6);
+  transform-origin:left;
+  transform:rotateY(90deg);
+  opacity:0;
+}
+
+.slide.active .page{
+  animation:openPage .9s forwards;
+}
+
+.page:nth-child(1){animation-delay:.4s}
+.page:nth-child(2){animation-delay:1.5s}
+.page:nth-child(3){animation-delay:2.6s}
+.page.final{animation-delay:3.9s}
+
+@keyframes openPage{
+  to{
+    opacity:1;
+    transform:rotateY(0deg);
+  }
+}
+
+
+
+.parchment-wrap{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:4;
+}
+
+
+.parchment{
+  width:88%;
+  max-width:420px;
+  height:0;
+
+  background:
+    radial-gradient(circle at top, #fff6dd, #f1e2c1);
+
+  color:#3a1c1c;
+  border-radius:14px;
+
+  box-shadow:
+    inset 0 0 50px rgba(0,0,0,.15),
+    0 40px 90px rgba(0,0,0,.7);
+
+  padding:0 30px;
+  overflow:hidden;
+}
+
+
+/* Unroll animation */
+.slide.active .parchment{
+  animation:unrollOldScroll 2.4s cubic-bezier(.22,.61,.36,1) forwards;
+}
+
+@keyframes unrollOldScroll{
+  to{ height:420px; }
+}
+
+
+/* Text appears after unroll */
+.parchment p{
+  opacity:0;
+  margin-top:28px;
+  font-size:1.1rem;
+  line-height:1.6;
+}
+
+.slide.active .parchment p{
+  opacity:1;
+  transition:opacity .9s ease;
+  transition-delay:1.9s;
+}
+.parchment p{
+  opacity:0;
+  margin-top:40px;
+  font-family:"Great Vibes", cursive;
+  font-size:1.9rem;
+  line-height:1.6;
+  text-align:center;
+}
+
+.slide.active .parchment p{
+  opacity:1;
+  transition:opacity 1.2s ease;
+  transition-delay:2.6s;
+}
+/* ===== FAIRY FRAME ===== */
+.fairy-frame{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:6;
+}
+
+.fairy-frame span{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--gold),var(--rose));
+  box-shadow:0 0 10px rgba(255,200,150,.9);
+  animation:twinkle 3s infinite alternate;
+}
+
+/* top */
+.fairy-frame.top span{ top:10px; }
+.fairy-frame.bottom span{ bottom:10px; }
+.fairy-frame.left span{ left:10px; }
+.fairy-frame.right span{ right:10px; }
+
+.fairy-frame span{
+  left:calc(var(--i) * 10%);
+}
+.parchment{
+  background:linear-gradient(#f8eedc,#e9d3a3);
+  border-radius:10px;
+  box-shadow:
+    inset 0 0 40px rgba(0,0,0,.2),
+    0 40px 100px rgba(0,0,0,.7);
+  border:4px solid rgba(120,80,30,.4);
+}
+
+.parchment::before,
+.parchment::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:14px;
+  background:#caa56a;
+}
+
+.parchment::before{top:0}
+.parchment::after{bottom:0}
+/* ===== REALISTIC FAIRY LIGHTS ===== */
+
+.fairy-frame{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:7;
+}
+
+/* wire */
+.fairy-frame::before{
+  content:"";
+  position:absolute;
+  inset:18px;
+  border-radius:20px;
+  box-shadow:
+    0 0 0 2px rgba(255,200,140,.18);
+}
+
+/* bulbs */
+.fairy-frame span{
+  position:absolute;
+  width:9px;
+  height:12px;
+  border-radius:50% 50% 45% 45%;
+  background:
+    radial-gradient(circle at 30% 30%,
+      #fff6dc 0%,
+      #ffd27d 35%,
+      #ffb347 65%,
+      #c96a1b 100%);
+  box-shadow:
+    0 0 8px rgba(255,200,120,.9),
+    0 0 22px rgba(255,160,60,.55),
+    0 0 40px rgba(255,120,40,.25);
+  animation:glow 3.5s infinite ease-in-out;
+  transform-origin:top;
+}
+
+/* subtle hanging tilt */
+.fairy-frame span:nth-child(odd){
+  transform:rotate(-4deg);
+}
+.fairy-frame span:nth-child(even){
+  transform:rotate(3deg);
+}
+
+/* glow breathing */
+@keyframes glow{
+  0%{
+    opacity:.55;
+    box-shadow:
+      0 0 6px rgba(255,200,120,.6),
+      0 0 16px rgba(255,160,60,.35);
+  }
+  50%{
+    opacity:1;
+    box-shadow:
+      0 0 12px rgba(255,220,160,1),
+      0 0 30px rgba(255,160,60,.7),
+      0 0 60px rgba(255,120,40,.35);
+  }
+  100%{
+    opacity:.6;
+  }
+}
+
+/* positioning helpers */
+.fairy-top span{ top:10px; }
+.fairy-bottom span{ bottom:10px; }
+.fairy-left span{ left:10px; }
+.fairy-right span{ right:10px; }
+
+.fairy-top span,
+.fairy-bottom span{
+  left:calc(var(--i) * 10%);
+}
+
+.fairy-left span,
+.fairy-right span{
+  top:calc(var(--i) * 10%);
+}
+/* ===== SOFT CINEMATIC GLOW ===== */
+.glow-edges::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:4;
+  background:
+    radial-gradient(ellipse at top left, rgba(255,180,200,.18), transparent 60%),
+    radial-gradient(ellipse at top right, rgba(255,180,200,.15), transparent 60%),
+    radial-gradient(ellipse at bottom left, rgba(255,150,170,.18), transparent 65%),
+    radial-gradient(ellipse at bottom right, rgba(255,150,170,.15), transparent 65%);
+  animation:glowBreath 8s ease-in-out infinite;
+}
+
+@keyframes glowBreath{
+  0%,100%{opacity:.55}
+  50%{opacity:.85}
+}
+.page{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.page img{
+  width:85%;
+  height:220px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:18px;
+  box-shadow:0 10px 40px rgba(0,0,0,.5);
+}
+
+.page p{
+  font-family:"Great Vibes",cursive;
+  font-size:1.3rem;
+}
+
+</style>
+
+</head>
+
+<body>
+<!-- YOUR HTML STRUCTURE BELOW IS UNCHANGED -->
+<!-- (slides, photobooths, string, JS remain exactly the same) -->
+<div class="app">
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="slide1">
+
+  <div class="animation-layer"></div>
+  <div class="overlay"></div>
+
+  <!-- TOP HORIZONTAL PHOTOBOOTH -->
+  <div class="fairy-wire">
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+  </div>
+  
+  <div class="photobooth horizontal">
+    <div class="track-x">
+      <div class="photo"><img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_300,h_400,q_auto,f_auto/v1768510189/PHOTO-2025-11-14-12-45-12_ed3i7i.jpg
+        ">
+        <div class="fairy"><span class="bulb"></span><span class="bulb"></span></div></div>
+      <div class="photo"><img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_300,h_400,q_auto,f_auto/v1768510178/PHOTO-2025-10-06-00-55-28_ki8wnr.jpg
+        ">
+        <div class="fairy"><span class="bulb"></span><span class="bulb"></span></div></div>
+      <div class="photo"><img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_300,h_400,q_auto,f_auto/v1768510152/IMG_0204_j7frba.heic
+        ">
+        <div class="fairy"><span class="bulb"></span><span class="bulb"></span></div></div>
+
+      <div class="photo"><img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_300,h_400,q_auto,f_auto/v1768510122/IMG_0144_uuqdep.heic
+        ">
+        <div class="fairy"><span class="bulb"></span><span class="bulb"></span></div></div>
+      <div class="photo"><img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_300,h_400,q_auto,f_auto/v1768510101/FBF5B2F5-FB89-4DC7-B0DD-D8F08B96E323_xoptem.heic
+        ">
+        <div class="fairy"><span class="bulb"></span><span class="bulb"></span></div></div>
+      <div class="photo"><img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_300,h_400,q_auto,f_auto/v1768509963/929DE755-3C01-4518-AF99-0E85215F28B1_hej0uw.heic
+        ">
+        <div class="fairy"><span class="bulb"></span><span class="bulb"></span></div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT VERTICAL PHOTOBOOTH -->
+  <div class="photobooth vertical">
+    <div class="track-y">
+      <div class="photo"><img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_300,h_400,q_auto,f_auto/v1768509959/818FB652-9AFD-4058-980D-89F775DC533A_ibqpje.jpg
+        ">
+        <div class="fairy"><span class="bulb"></span><span class="bulb"></span></div></div>
+      <div class="photo"><img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_300,h_400,q_auto,f_auto/v1768509935/352C4D2D-D79E-472B-8F53-041204D64232_fhss0s.jpg
+        ">
+        <div class="fairy"><span class="bulb"></span><span class="bulb"></span></div></div>
+      <div class="photo"><img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_300,h_400,q_auto,f_auto/v1768509916/063E12DE-248C-4295-833F-035ABF1CC961_hyl7ie.heic
+        ">
+        <div class="fairy"><span class="bulb"></span><span class="bulb"></span></div></div>
+
+      <div class="photo"><img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_300,h_400,q_auto,f_auto/v1768509912/59EA94EB-6C08-4098-A262-D79FFCA50072_qxwz6j.jpg
+        ">
+        <div class="fairy"><span class="bulb"></span><span class="bulb"></span></div></div>
+      <div class="photo"><img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_300,h_400,q_auto,f_auto/v1768509869/8E191F95-4A5A-4F89-B9AA-85642B0F0259_mhjf6h.heic
+        ">
+        <div class="fairy"><span class="bulb"></span><span class="bulb"></span></div></div>
+      <div class="photo"><img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_300,h_400,q_auto,f_auto/v1768510189/PHOTO-2025-11-14-12-45-12_ed3i7i.jpg">
+        <div class="fairy"><span class="bulb"></span><span class="bulb"></span></div></div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="year">
+      <div class="digit-wrap"><span class="digit">2</span></div>
+      <div class="digit-wrap"><span class="digit">0</span></div>
+      <div class="digit-wrap"><span class="digit">2</span></div>
+      <div class="digit-wrap"><span class="digit">6</span></div>
+    </div>
+   
+    <div class="title-script">Aru & Jaan Recap</div>
+    <div class="subtitle">
+        Since 31 August 2026,
+        Our Little Universe 💫</div>
+    <div class="tagline">From late night talks to forever plans</div>
+    
+  </div>
+
+  <!-- RED STRING -->
+  <svg id="string" viewBox="0 0 1200 300" preserveAspectRatio="none">
+    <path id="string-path" d="
+      M0 180
+      C150 120, 260 260, 340 180
+      C420 100, 540 140, 620 180
+      C700 220, 820 220, 900 180
+      C980 140, 1080 180, 1200 160
+    "/>
+  </svg>
+
+</div>
+
+<!-- SLIDE 2 -->
+<!-- SLIDE 2 -->
+
+  <div class="slide" id="slide2">
+    <div class="animation-layer"></div>
+    <div class="overlay"></div>
+    <div class="collage-full">
+        <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_1080,h_1080,q_auto,f_auto/v1768509822/4AADCF23-5B56-41AF-8AA3-6B2B37175D2C_r1rrzf.heic
+        ">
+        <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_1080,h_1080,q_auto,f_auto/v1768509789/0CC4369B-1D88-461F-881F-C2354340B1DD_vvospd.heic
+        ">
+        <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_1080,h_1080,q_auto,f_auto/v1768509920/78E4C1BD-2A7F-42D5-9C3E-68BD14F37C25_ggjctt.heic
+        ">
+<img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_1080,h_1080,q_auto,f_auto/v1768509933/233F57EA-80AA-4943-8348-DBFCBA6FC78A_vgb0jl.heic
+">
+        ">
+
+    </div>
+  
+    <div class="stat">
+        <div class="stat-box">
+          <h2>Our 2026 Stats 💚</h2>
+          <p><b>84,320</b> minutes spent together</p>
+          <p>Longest call: 24+ hours</p>
+          <p>Favorite place: Anywhere with you</p>
+          <p>Most used phrase: “I love you”</p>
+        </div>
+      </div>
+      
+  </div>
+  
+  
+  </div>
+  
+  <div class="stat">Minutes spent together this year: <b>84,320</b></div>
+  <div class="stat">Longest call: 4 hours 27 minutes
+Favorite place: Anywhere as long as it’s together
+Most used phrase: “I love you”</div>
+
+  
+
+</div>
+
+
+
+
+<!-- SLIDE 3 -->
+<div class="slide" id="slide3">
+  <div class="animation-layer"></div>
+  <div class="overlay"></div>
+  
+  <div class="fairy-frame fairy-top">
+    <span style="--i:1"></span>
+    <span style="--i:2"></span>
+    <span style="--i:3"></span>
+    <span style="--i:4"></span>
+    <span style="--i:5"></span>
+    <span style="--i:6"></span>
+    <span style="--i:7"></span>
+    <span style="--i:8"></span>
+    <span style="--i:9"></span>
+  </div>
+  
+  <div class="fairy-frame bottom">
+    <span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span>
+    <span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span>
+    <span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span>
+  </div>
+  
+        
+  <div class="fixed-text">
+    <p>
+      Somewhere between late nights and silly laughs,
+      we slowly became home to each other.
+    </p>
+  </div>
+  <div class="timeline">
+
+    <div class="month">
+      <h3>September:Feelings ignite</h3>
+      <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_800,h_1000,q_auto,f_auto/v1768509960/866FBB08-52EC-40D4-A74A-7EBCA37EDEA9_lmehbi.heic
+      ">
+    </div>
+
+    <div class="month">
+      <h3>October:The month you officially became mine </h3>
+      <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_800,h_1000,q_auto,f_auto/v1768509943/467B43BE-FA37-425D-A6E5-722947143CE4_snxw1s.jpg
+      ">
+    </div>
+
+    <div class="month">
+      <h3>November:Back to long distanceeee</h3>
+      <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_800,h_1000,q_auto,f_auto/v1768509951/624AE125-97C5-4EE2-8D57-6722F7460863_n9xycj.heic
+      ">
+    </div>
+
+    <div class="month">
+      <h3>December:First tripppp</h3>
+      <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_800,h_1000,q_auto,f_auto/v1768509979/9995FA7B-FA58-438C-81C0-C6211982AFE8_yoarsp.jpg
+      ">
+    </div>
+
+    <div class="month">
+      <h3>January:THE LOVE OF MY LIFE</h3>
+      <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_800,h_1000,q_auto,f_auto/v1768510132/IMG_0152_wc4fof.heic
+      ">
+    </div>
+
+   
+
+    <!-- END MESSAGE -->
+    <div class="ending">
+      <h2>Every month with you felt like home ❤️</h2>
+      <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_800,h_1000,q_auto,f_auto/v1768510150/IMG_0194_hogh6y.heic">
+
+    </div>
+
+  </div>
+</div>
+
+<!-- SLIDE 4 -->
+
+
+
+  
+
+  <div class="slide" id="slide4">
+    <div class="animation-layer"></div>
+    <div class="overlay"></div>
+    <div class="fairy-frame top">
+      <span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span>
+      <span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span>
+      <span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span>
+    </div>
+    <div class="fairy-frame bottom">
+      <span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span>
+      <span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span>
+      <span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span>
+    </div>
+    <div class="book">
+        <div class="page">
+            <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_600,h_600,q_auto,f_auto/v1771062560/IMG_0798_qia9oz.png">
+            <p>The song that reminds me of your smile ✨</p>
+          </div>
+          
+          <div class="page">
+            <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_600,h_600,q_auto,f_auto/v1771062581/IMG_0795_iqcafu.png
+            ">
+            <p>The one we overplayed but never got tired of 💛</p>
+          </div>
+          
+          <div class="page">
+            <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_600,h_600,q_auto,f_auto/v1771062578/IMG_0797_kcdmtw.png
+            ">
+            <p>The one that makes me miss you 🌙</p>
+          </div>
+          <div class="page">
+            <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_600,h_600,q_auto,f_auto/v1771062570/IMG_0796_yd9w4o.png
+            ">
+            <p>The one that makes me miss you 🌙</p>
+          </div>
+          <div class="page">
+            <img src="https://res.cloudinary.com/dkdyzwg8w/image/upload/c_fill,g_auto,w_600,h_600,q_auto,f_auto/v1771062566/IMG_0794_zlyohh.jpg
+            ">
+            <p>The one that makes me miss you 🌙</p>
+          </div>
+          
+          
+          <div class="page final">
+            <p>Infinite more songs to add for you, sweetheart 💞</p>
+          </div>
+
+          
+        Infinite more songs to add for you, sweetheart 💞
+      </div>
+    </div>
+    
+  </div>
+  
+
+<!-- SLIDE 5 -->
+
+  <div class="slide" id="slide5">
+    <div class="animation-layer"></div>
+    <div class="overlay"></div>
+    <div class="fairy-frame top">
+      <span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span>
+      <span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span>
+      <span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span>
+    </div>
+    <div class="fairy-frame bottom">
+      <span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span>
+      <span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span>
+      <span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span>
+    </div>
+    <div class="parchment-wrap">
+      <div class="parchment">
+        <p>
+          I don’t know how many songs we’ll add next,
+          or how many memories we’ll make…
+          <br><br>
+          But I know this —
+          I want all of them to be with you.
+          <br><br>
+          Always. 💞
+        </p>
+      </div>
+    </div>
+  </div>
+  
+
+
+
+
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+  
+    const slides = [
+      document.getElementById("slide1"),
+      document.getElementById("slide2"),
+      document.getElementById("slide3"),
+      document.getElementById("slide4"),
+      document.getElementById("slide5")
+    ];
+  
+    const stringPath = document.getElementById("string-path");
+  
+    let current = 0;
+  
+    function goTo(next){
+      slides[current].classList.remove("active");
+      slides[next].classList.add("active");
+      current = next;
+    }
+    
+
+    /* ===== SLIDE 1 → SLIDE 2 =====
+       Red string:
+       3.8s delay + 3.8s draw = 7.6s
+    */
+    stringPath.addEventListener("animationend", () => {
+  
+      goTo(1);
+runCollage();
+ // slide 2 (collage)
+  
+      /* ===== SLIDE 2 → SLIDE 3 =====
+         collage completes ~2.5s
+         hold full page ~3.5s
+         total = 6s
+      */// reveal stat AFTER collage fully fills the screen
+
+
+setTimeout(() => {
+  const stat = document.querySelector("#slide2 .stat");
+  if(stat) stat.classList.add("show");
+}, 3600);
+
+      setTimeout(() => {
+        goTo(2); // slide 3 (timeline)
+      }, 6000);
+  
+      /* ===== SLIDE 3 → SLIDE 4 =====
+         timeline scroll = 16s
+         last 3s = ending moment
+         transition at 19s
+      */
+   // When timeline animation finishes → go to Slide 4
+const timeline = document.querySelector("#slide3 .timeline");
+
+timeline.addEventListener("animationend", () => {
+  goTo(3);
+  runBook();
+});
+
+setTimeout(() => {
+  goTo(4); // slide 5 (ancient scroll)
+}, 6000 + 19000 + 6000);
+
+
+  
+    }, { once:true });
+  
+  });
+  function runCollage(){
+  const imgs = document.querySelectorAll("#slide2 .collage-full img");
+  const stat = document.querySelector("#slide2 .stat");
+  let i = 0;
+
+  const interval = setInterval(()=>{
+    imgs[i].classList.add("active");
+    i++;
+    if(i === imgs.length){
+      clearInterval(interval);
+      setTimeout(()=>stat.classList.add("show"),800);
+    }
+  },1000);
+}
+function runCollage(){
+  const imgs = document.querySelectorAll("#slide2 .collage-full img");
+  const stat = document.querySelector("#slide2 .stat");
+
+  let i = 0;
+  const interval = setInterval(()=>{
+    imgs[i].classList.add("active");
+    i++;
+    if(i === imgs.length){
+      clearInterval(interval);
+      setTimeout(()=>stat.classList.add("show"),800);
+    }
+  }, 900);
+}
+function runBook(){
+  const pages = document.querySelectorAll("#slide4 .page");
+  pages.forEach((p,i)=>{
+    p.style.animation = "none";
+    p.offsetHeight; // force reflow
+    p.style.animation = `openPage .9s ease forwards`;
+    p.style.animationDelay = `${i * 1.2}s`;
+  });
+}
+
+  </script>
+  
+  
+</div>
+</body>
+</html>
